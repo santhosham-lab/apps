@@ -6,6 +6,7 @@ on:
       - 'fitness-tracker/**'
       - 'mechcalc/**'
       - 'expense-tracker/**'
+      - 'indian-language-learning/**'
       - '.github/workflows/fitness-tracker-pages.yml'
   workflow_dispatch:
 permissions:
@@ -21,6 +22,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Build Bhasha
+        working-directory: indian-language-learning
+        run: |
+          npm install
+          npm run build
       - name: Assemble published apps
         run: |
           mkdir -p _site
@@ -31,6 +37,8 @@ jobs:
           cp -R mechcalc/. _site/mechcalc-v2/
           mkdir -p _site/expense-tracker
           cp -R expense-tracker/. _site/expense-tracker/
+          mkdir -p _site/bhasha
+          cp -R indian-language-learning/dist/. _site/bhasha/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
