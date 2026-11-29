@@ -7,12 +7,14 @@ A mobile-first learning platform for Indian languages, taught through clear Engl
 - Responsive React + TypeScript + Vite application.
 - Catalogue for 11 Indian languages: Telugu, Hindi, Tamil, Kannada, Malayalam, Marathi, Assamese, Odia, Punjabi, Gujarati and Bengali.
 - Language selection and course-path screens.
-- Interactive starter lessons for Telugu and Hindi, with multiple-choice and word-order exercises.
+- Four beginner lessons for each of the 11 languages (44 lessons total), with three multiple-choice exercises per lesson (132 exercises total).
+- Native script, a Latin-script pronunciation guide and English meaning for each taught phrase.
+- Course-specific lesson progress and shared XP saved locally in browser storage.
 - Lesson completion and XP saved locally in browser storage.
 - Mobile navigation and responsive layouts.
 - No account, backend or database required.
 
-The Telugu and Hindi lesson content is starter demonstration material, not a reviewed complete curriculum. The other nine languages are listed in the catalogue but their course content is not yet published. Native-speaker and language-expert review is required before release.
+The 44 lessons form an initial beginner curriculum draft, not a complete language course. All 11 languages now have interactive content. Native-speaker and language-expert review is required before release, particularly for natural phrasing, regional usage, transliteration and grammar.
 
 ## Run locally
 
@@ -39,14 +41,15 @@ A future cloud-sync option can be added without changing the lesson content mode
 
 ## Project structure
 
-- `src/App.tsx` — application shell, language catalogue, demo lesson flow and progress.
+- `src/App.tsx` — application shell, language catalogue, lesson flow and progress.
+- `src/data/courses.ts` — structured beginner lesson content for all 11 languages.
 - `src/styles.css` — responsive visual system.
 - `docs/PRODUCT_PLAN.md` — product scope, milestones and acceptance criteria.
 
 ## Current limitations
 
-- Only Telugu and Hindi have starter demo lessons; these are not complete courses.
-- The other nine languages are catalogue entries with course content planned.
+- Each of the 11 languages currently has four beginner lessons. This is a small starter curriculum, not a full course.
+- Lesson content is a first draft and has not yet completed native-speaker review.
 - No production audio assets, speech recognition or pronunciation scoring.
 - Progress is device/browser specific.
 - No accounts, cloud sync, subscriptions or analytics.
