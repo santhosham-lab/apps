@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { ArrowLeft, CheckCircle2, LoaderCircle, LockKeyhole, Mail, UserRound, X } from 'lucide-react';
+import { CheckCircle2, LoaderCircle, LockKeyhole, Mail, UserRound, X } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import type { Session } from '@supabase/supabase-js';
 
