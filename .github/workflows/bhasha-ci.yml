@@ -1,0 +1,33 @@
+name: Bhasha app CI
+
+on:
+  pull_request:
+    paths:
+      - "indian-language-learning/**"
+      - ".github/workflows/bhasha-ci.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "indian-language-learning/**"
+      - ".github/workflows/bhasha-ci.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: indian-language-learning
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: indian-language-learning/package-lock.json
+      - name: Install dependencies
+        run: npm install
+      - name: Type-check and build
+        run: npm run build
