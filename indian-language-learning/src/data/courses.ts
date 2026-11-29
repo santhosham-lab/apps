@@ -233,7 +233,7 @@ const allMeanings = [
   'Where is ...?',
 ];
 
-function makeMeaningQuestion(phrase: Phrase): Question {
+function makeMeaningQuestion(phrase: Phrase, allPhrases: Phrase[]): Question {
   const distractors = allMeanings.filter((meaning) => meaning !== phrase.meaning);
   const options = [phrase.meaning, ...distractors].slice(0, 4);
   const shift = allPhrases.indexOf(phrase) % options.length;
@@ -269,8 +269,8 @@ export const lessonsByLanguage: Record<string, Lesson[]> = Object.fromEntries(
       groups.map((pair, index) => ({
         title: lessonTitles[index],
         questions: [
-          makeMeaningQuestion(pair[0]),
-          makeMeaningQuestion(pair[1]),
+          makeMeaningQuestion(pair[0], allPhrases),
+          makeMeaningQuestion(pair[1], allPhrases),
           makePhraseQuestion(pair[0], allPhrases),
         ],
       })),
