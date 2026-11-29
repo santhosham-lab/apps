@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { BookOpen, Check, ChevronRight, Flame, GraduationCap, Headphones, Home, Languages, Menu, Sparkles, Target, Trophy, X } from 'lucide-react';
 
 type Language = { code: string; name: string; native: string; script: string; flag: string; status: 'preview' | 'planned' };
-type Question = { prompt: string; options: string[]; answer: string; hint: string; explanation: string };
+type Question = { type?: 'multiple_choice' | 'word_order'; prompt: string; options: string[]; answer: string; hint: string; explanation: string };
 const languages: Language[] = [
   { code: 'te', name: 'Telugu', native: 'తెలుగు', script: 'Telugu script', flag: 'ఆ', status: 'preview' },
   { code: 'hi', name: 'Hindi', native: 'हिन्दी', script: 'Devanagari', flag: 'हि', status: 'preview' },
@@ -20,12 +20,12 @@ const lessons: Record<string, Question[]> = {
   te: [
     { prompt: 'What does “నమస్కారం” mean?', options: ['Thank you', 'Hello / Greetings', 'Good night', 'Please'], answer: 'Hello / Greetings', hint: 'A polite greeting used when meeting someone.', explanation: 'నమస్కారం (namaskāram) is a respectful way to greet someone.' },
     { prompt: 'Choose the Telugu for “My name is …”', options: ['మీరు ఎలా ఉన్నారు?', 'నా పేరు …', 'ధన్యవాదాలు', 'వెళ్ళండి'], answer: 'నా పేరు …', hint: 'It begins with “nā pēru”.', explanation: 'నా పేరు (nā pēru) means “my name”. Add your name after it.' },
-    { prompt: 'What does “ధన్యవాదాలు” mean?', options: ['Welcome', 'Sorry', 'Thank you', 'Good morning'], answer: 'Thank you', hint: 'Use it to express gratitude.', explanation: 'ధన్యవాదాలు (dhanyavādālu) means “thank you”.' },
+    { prompt: 'What does “ధన్యవాదాలు” mean?', options: ['Welcome', 'Sorry', 'Thank you', 'Good morning'], answer: 'Thank you', hint: 'Use it to express gratitude.', explanation: 'ధన్యవాదాలు (dhanyavādālu) means “thank you”.' },\n    { type: 'word_order', prompt: 'Arrange the words to say “My name is Ravi.”', options: ['రవి', 'నా', 'పేరు'], answer: 'నా పేరు రవి', hint: 'Start with “నా” (my), then “పేరు” (name).', explanation: 'నా పేరు రవి (nā pēru Ravi) means “My name is Ravi”.' },
   ],
   hi: [
     { prompt: 'What does “नमस्ते” mean?', options: ['Thank you', 'Hello / Greetings', 'Good night', 'Please'], answer: 'Hello / Greetings', hint: 'A polite greeting used when meeting someone.', explanation: 'नमस्ते (namaste) is a common respectful greeting.' },
     { prompt: 'Choose the Hindi for “My name is …”', options: ['आप कैसे हैं?', 'मेरा नाम … है', 'धन्यवाद', 'फिर मिलेंगे'], answer: 'मेरा नाम … है', hint: 'It begins with “merā nām”.', explanation: 'मेरा नाम … है (merā nām … hai) means “my name is …”.' },
-    { prompt: 'What does “धन्यवाद” mean?', options: ['Welcome', 'Sorry', 'Thank you', 'Good morning'], answer: 'Thank you', hint: 'Use it to express gratitude.', explanation: 'धन्यवाद (dhanyavaad) means “thank you”.' },
+    { prompt: 'What does “धन्यवाद” mean?', options: ['Welcome', 'Sorry', 'Thank you', 'Good morning'], answer: 'Thank you', hint: 'Use it to express gratitude.', explanation: 'धन्यवाद (dhanyavaad) means “thank you”.' },\n    { type: 'word_order', prompt: 'Arrange the words to say “My name is Ravi.”', options: ['रवि', 'मेरा', 'है', 'नाम'], answer: 'मेरा नाम रवि है', hint: 'Begin with “मेरा” (my), followed by “नाम” (name).', explanation: 'मेरा नाम रवि है (merā nām Ravi hai) means “My name is Ravi”.' },
   ],
 };
 type View = 'home' | 'learn' | 'languages' | 'profile';
@@ -36,7 +36,7 @@ export default function App() {
   const [view, setView] = useState<View>('home');
   const [lessonOpen, setLessonOpen] = useState(false);
   const [questionIndex, setQuestionIndex] = useState(0);
-  const [choice, setChoice] = useState('');
+  const [choice, setChoice] = useState('');\n  const [selectedWords, setSelectedWords] = useState<string[]>([]);
   const [checked, setChecked] = useState(false);
   const [completed, setCompleted] = useState(() => readNumber('bhasha-completed'));
   const [xp, setXp] = useState(() => readNumber('bhasha-xp'));
@@ -44,7 +44,7 @@ export default function App() {
   const selected = languages.find(item => item.code === language) || languages[0];
   const course = lessons[language];
   const question = course?.[questionIndex];
-  const correct = checked && choice === question?.answer;
+  const correct = checked && (question?.type === 'word_order' ? selectedWords.join(' ') === question.answer : choice === question?.answer);
   const progress = Math.min(100, completed * 10);
   const totalQuestions = course?.length ?? 1;
   const chooseLanguage = (code: string) => {
@@ -52,10 +52,10 @@ export default function App() {
     try { localStorage.setItem('bhasha-language', code); } catch { /* storage may be unavailable */ }
     setView('home');
   };
-  const startLesson = () => { setQuestionIndex(0); setChoice(''); setChecked(false); setLessonOpen(true); };
+  const startLesson = () => { setQuestionIndex(0); setChoice(''); setSelectedWords([]); setChecked(false); setLessonOpen(true); };
   const nextQuestion = () => {
     if (!course) return;
-    if (questionIndex < course.length - 1) { setQuestionIndex(value => value + 1); setChoice(''); setChecked(false); }
+    if (questionIndex < course.length - 1) { setQuestionIndex(value => value + 1); setChoice(''); setSelectedWords([]); setChecked(false); }
     else {
       const nextCompleted = completed + 1; const nextXp = xp + 30;
       setCompleted(nextCompleted); setXp(nextXp);
@@ -89,7 +89,7 @@ export default function App() {
           <footer className="page-footer">Bhasha <span>·</span> Learn with curiosity. Speak with confidence.</footer>
         </div>
       </main>
-      {lessonOpen && question && <div className="modal-backdrop"><div className="lesson-modal"><div className="lesson-top"><button className="icon-button" onClick={()=>setLessonOpen(false)} aria-label="Close lesson"><X/></button><div className="lesson-progress"><span style={{width: ((questionIndex+1)/totalQuestions*100)+'%'}}/></div><span className="question-count">{questionIndex+1}/{course.length}</span></div><div className="lesson-content"><span className="lesson-label">UNIT 1 · WORDS AND GREETINGS</span><h2>{question.prompt}</h2><p className="lesson-hint"><Headphones size={16}/> {question.hint}</p><div className="answer-list">{question.options.map(option=><button key={option} disabled={checked} className={checked && option===question.answer?'answer-option right':checked && option===choice?'answer-option wrong':'answer-option'} onClick={()=>setChoice(option)}><span className="answer-radio">{checked && option===question.answer ? <Check size={15}/> : String.fromCharCode(65+question.options.indexOf(option))}</span>{option}</button>)}</div>{checked && <div className={correct?'feedback correct':'feedback incorrect'}><strong>{correct?'That’s right.':'Not quite.'}</strong><p>{question.explanation}</p></div>}</div><div className="lesson-bottom">{!checked ? <button className="primary-button full" disabled={!choice} onClick={()=>setChecked(true)}>Check answer</button> : <button className="primary-button full" onClick={nextQuestion}>{questionIndex===totalQuestions-1?'Finish lesson':'Continue'} <ChevronRight size={17}/></button>}</div></div></div>}
+      {lessonOpen && question && <div className="modal-backdrop"><div className="lesson-modal"><div className="lesson-top"><button className="icon-button" onClick={()=>setLessonOpen(false)} aria-label="Close lesson"><X/></button><div className="lesson-progress"><span style={{width: ((questionIndex+1)/totalQuestions*100)+'%'}}/></div><span className="question-count">{questionIndex+1}/{totalQuestions}</span></div><div className="lesson-content"><span className="lesson-label">UNIT 1 · WORDS AND GREETINGS</span><h2>{question.prompt}</h2><p className="lesson-hint"><Headphones size={16}/> {question.hint}</p>{question.type === 'word_order' ? <div className="word-order-area"><div className="word-answer" aria-live="polite">{selectedWords.length ? selectedWords.join(' ') : 'Tap the words in the correct order'}</div><div className="word-bank">{question.options.map((word,index)=><button key={word} disabled={checked || selectedWords.includes(word)} className={selectedWords.includes(word)?'word-chip used':'word-chip'} onClick={()=>setSelectedWords(current=>[...current,word])}>{word}</button>)}</div><button className="reset-words" disabled={checked || selectedWords.length===0} onClick={()=>setSelectedWords([])}>Clear answer</button></div> : <div className="answer-list">{question.options.map(option=><button key={option} disabled={checked} className={checked && option===question.answer?'answer-option right':checked && option===choice?'answer-option wrong':'answer-option'} onClick={()=>setChoice(option)}><span className="answer-radio">{checked && option===question.answer ? <Check size={15}/> : String.fromCharCode(65+question.options.indexOf(option))}</span>{option}</button>)}</div>}{checked && <div className={correct?'feedback correct':'feedback incorrect'}><strong>{correct?'That’s right.':'Not quite.'}</strong><p>{question.explanation}</p></div>}</div><div className="lesson-bottom">{!checked ? <button className="primary-button full" disabled={question.type === 'word_order' ? selectedWords.length !== question.options.length : !choice} onClick={()=>setChecked(true)}>Check answer</button> : <button className="primary-button full" onClick={nextQuestion}>{questionIndex===totalQuestions-1?'Finish lesson':'Continue'} <ChevronRight size={17}/></button>}</div></div></div>}
     </div>
   );
 }
