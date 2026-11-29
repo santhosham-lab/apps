@@ -20,12 +20,14 @@ const lessons: Record<string, Question[]> = {
   te: [
     { prompt: 'What does “నమస్కారం” mean?', options: ['Thank you', 'Hello / Greetings', 'Good night', 'Please'], answer: 'Hello / Greetings', hint: 'A polite greeting used when meeting someone.', explanation: 'నమస్కారం (namaskāram) is a respectful way to greet someone.' },
     { prompt: 'Choose the Telugu for “My name is …”', options: ['మీరు ఎలా ఉన్నారు?', 'నా పేరు …', 'ధన్యవాదాలు', 'వెళ్ళండి'], answer: 'నా పేరు …', hint: 'It begins with “nā pēru”.', explanation: 'నా పేరు (nā pēru) means “my name”. Add your name after it.' },
-    { prompt: 'What does “ధన్యవాదాలు” mean?', options: ['Welcome', 'Sorry', 'Thank you', 'Good morning'], answer: 'Thank you', hint: 'Use it to express gratitude.', explanation: 'ధన్యవాదాలు (dhanyavādālu) means “thank you”.' },\n    { type: 'word_order', prompt: 'Arrange the words to say “My name is Ravi.”', options: ['రవి', 'నా', 'పేరు'], answer: 'నా పేరు రవి', hint: 'Start with “నా” (my), then “పేరు” (name).', explanation: 'నా పేరు రవి (nā pēru Ravi) means “My name is Ravi”.' },
+    { prompt: 'What does “ధన్యవాదాలు” mean?', options: ['Welcome', 'Sorry', 'Thank you', 'Good morning'], answer: 'Thank you', hint: 'Use it to express gratitude.', explanation: 'ధన్యవాదాలు (dhanyavādālu) means “thank you”.' },
+    { type: 'word_order', prompt: 'Arrange the words to say “My name is Ravi.”', options: ['రవి', 'నా', 'పేరు'], answer: 'నా పేరు రవి', hint: 'Start with “నా” (my), then “పేరు” (name).', explanation: 'నా పేరు రవి (nā pēru Ravi) means “My name is Ravi”.' },
   ],
   hi: [
     { prompt: 'What does “नमस्ते” mean?', options: ['Thank you', 'Hello / Greetings', 'Good night', 'Please'], answer: 'Hello / Greetings', hint: 'A polite greeting used when meeting someone.', explanation: 'नमस्ते (namaste) is a common respectful greeting.' },
     { prompt: 'Choose the Hindi for “My name is …”', options: ['आप कैसे हैं?', 'मेरा नाम … है', 'धन्यवाद', 'फिर मिलेंगे'], answer: 'मेरा नाम … है', hint: 'It begins with “merā nām”.', explanation: 'मेरा नाम … है (merā nām … hai) means “my name is …”.' },
-    { prompt: 'What does “धन्यवाद” mean?', options: ['Welcome', 'Sorry', 'Thank you', 'Good morning'], answer: 'Thank you', hint: 'Use it to express gratitude.', explanation: 'धन्यवाद (dhanyavaad) means “thank you”.' },\n    { type: 'word_order', prompt: 'Arrange the words to say “My name is Ravi.”', options: ['रवि', 'मेरा', 'है', 'नाम'], answer: 'मेरा नाम रवि है', hint: 'Begin with “मेरा” (my), followed by “नाम” (name).', explanation: 'मेरा नाम रवि है (merā nām Ravi hai) means “My name is Ravi”.' },
+    { prompt: 'What does “धन्यवाद” mean?', options: ['Welcome', 'Sorry', 'Thank you', 'Good morning'], answer: 'Thank you', hint: 'Use it to express gratitude.', explanation: 'धन्यवाद (dhanyavaad) means “thank you”.' },
+    { type: 'word_order', prompt: 'Arrange the words to say “My name is Ravi.”', options: ['रवि', 'मेरा', 'है', 'नाम'], answer: 'मेरा नाम रवि है', hint: 'Begin with “मेरा” (my), followed by “नाम” (name).', explanation: 'मेरा नाम रवि है (merā nām Ravi hai) means “My name is Ravi”.' },
   ],
 };
 type View = 'home' | 'learn' | 'languages' | 'profile';
@@ -36,7 +38,8 @@ export default function App() {
   const [view, setView] = useState<View>('home');
   const [lessonOpen, setLessonOpen] = useState(false);
   const [questionIndex, setQuestionIndex] = useState(0);
-  const [choice, setChoice] = useState('');\n  const [selectedWords, setSelectedWords] = useState<string[]>([]);
+  const [choice, setChoice] = useState('');
+  const [selectedWords, setSelectedWords] = useState<string[]>([]);
   const [checked, setChecked] = useState(false);
   const [completed, setCompleted] = useState(() => readNumber('bhasha-completed'));
   const [xp, setXp] = useState(() => readNumber('bhasha-xp'));
