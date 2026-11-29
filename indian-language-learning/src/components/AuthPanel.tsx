@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { FormEvent } from 'react';
 import { ArrowLeft, CheckCircle2, LoaderCircle, LockKeyhole, Mail, UserRound, X } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import type { Session } from '@supabase/supabase-js';
@@ -14,7 +15,7 @@ export default function AuthPanel({ session, onClose }: Props) {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
 
-  const submit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!supabase) return;
     setBusy(true);
