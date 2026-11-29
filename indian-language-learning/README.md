@@ -48,7 +48,7 @@ npm run preview
 
 ## Important current limitations
 
-- No authentication or cloud sync yet.
+- Supabase email/password authentication is wired into the frontend, but it remains disabled until this app has its own Supabase project credentials.\n- Cloud progress sync is not implemented yet; lesson progress remains local.
 - Progress is stored in browser localStorage and is device/browser specific.
 - No production audio assets, speech recognition or pronunciation scoring.
 - The sample lesson content is intentionally small and must be validated by native speakers.
@@ -56,6 +56,6 @@ npm run preview
 
 ## Deployment
 
-For Vercel, import this repository and set **Root Directory** to `indian-language-learning`. Vercel should detect Vite automatically. No environment variables are needed for this frontend-only preview.
+For Vercel, import this repository and set **Root Directory** to `indian-language-learning`. Vercel should detect Vite automatically.\n\nWhen connecting Supabase, copy `.env.example` to `.env.local` and fill in the project URL and public anon/publishable key. Add the same two values to Vercel project environment variables. Never expose a Supabase service-role key in browser code.
 
 Do not add service-role keys or private API secrets to frontend environment variables. When Supabase is connected, only the public anon/publishable key may be exposed in the browser, with Row Level Security enabled.
