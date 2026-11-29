@@ -86,4 +86,4 @@ Do not call a language course complete until:
 
 ## 9. Current build
 
-The current 0.1.0 foundation includes a responsive interface, all 11 catalogue entries, interactive sample lessons for Telugu and Hindi, and local browser progress. It is a frontend preview only; authentication, cloud persistence, production content and audio are future milestones.
+The current 0.1.0 foundation includes a responsive interface, all 11 catalogue entries, interactive sample lessons for Telugu and Hindi with multiple-choice and word-order exercises, and local browser progress. It is a frontend preview only; authentication, cloud persistence, production content and audio are future milestones.
