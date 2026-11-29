@@ -132,3 +132,24 @@ create policy "daily_activity_update_own" on public.daily_activity for update to
 
 -- Course authoring is intentionally not exposed to ordinary client users.
 -- Add a reviewed admin/editor role and server-side content workflow before enabling writes.
+
+
+-- Create a learner profile automatically when Supabase Auth creates an account.
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  insert into public.profiles (id, display_name)
+  values (new.id, new.raw_user_meta_data ->> 'display_name')
+  on conflict (id) do nothing;
+  return new;
+end;
+$$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute procedure public.handle_new_user();
