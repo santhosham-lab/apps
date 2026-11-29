@@ -7,14 +7,14 @@ const languages: Language[] = [
   { code: 'te', name: 'Telugu', native: 'తెలుగు', script: 'Telugu script', flag: 'ఆ', status: 'preview' },
   { code: 'hi', name: 'Hindi', native: 'हिन्दी', script: 'Devanagari', flag: 'हि', status: 'preview' },
   { code: 'ta', name: 'Tamil', native: 'தமிழ்', script: 'Tamil script', flag: 'த', status: 'preview' },
-  { code: 'kn', name: 'Kannada', native: 'ಕನ್ನಡ', script: 'Kannada script', flag: 'ಕ', status: 'planned' },
-  { code: 'ml', name: 'Malayalam', native: 'മലയാളം', script: 'Malayalam script', flag: 'മ', status: 'planned' },
-  { code: 'mr', name: 'Marathi', native: 'मराठी', script: 'Devanagari', flag: 'म', status: 'planned' },
-  { code: 'as', name: 'Assamese', native: 'অসমীয়া', script: 'Eastern Nagari', flag: 'অ', status: 'planned' },
-  { code: 'or', name: 'Odia', native: 'ଓଡ଼ିଆ', script: 'Odia script', flag: 'ଓ', status: 'planned' },
-  { code: 'pa', name: 'Punjabi', native: 'ਪੰਜਾਬੀ', script: 'Gurmukhi', flag: 'ਪ', status: 'planned' },
-  { code: 'gu', name: 'Gujarati', native: 'ગુજરાતી', script: 'Gujarati script', flag: 'ગ', status: 'planned' },
-  { code: 'bn', name: 'Bengali', native: 'বাংলা', script: 'Bengali script', flag: 'ব', status: 'planned' },
+  { code: 'kn', name: 'Kannada', native: 'ಕನ್ನಡ', script: 'Kannada script', flag: 'ಕ', status: 'preview' },
+  { code: 'ml', name: 'Malayalam', native: 'മലയാളം', script: 'Malayalam script', flag: 'മ', status: 'preview' },
+  { code: 'mr', name: 'Marathi', native: 'मराठी', script: 'Devanagari', flag: 'म', status: 'preview' },
+  { code: 'as', name: 'Assamese', native: 'অসমীয়া', script: 'Eastern Nagari', flag: 'অ', status: 'preview' },
+  { code: 'or', name: 'Odia', native: 'ଓଡ଼ିଆ', script: 'Odia script', flag: 'ଓ', status: 'preview' },
+  { code: 'pa', name: 'Punjabi', native: 'ਪੰਜਾਬੀ', script: 'Gurmukhi', flag: 'ਪ', status: 'preview' },
+  { code: 'gu', name: 'Gujarati', native: 'ગુજરાતી', script: 'Gujarati script', flag: 'ગ', status: 'preview' },
+  { code: 'bn', name: 'Bengali', native: 'বাংলা', script: 'Bengali script', flag: 'ব', status: 'preview' },
 ];
 type View = 'home' | 'learn' | 'languages' | 'profile';
 const readNumber = (key: string) => { try { return Number(localStorage.getItem(key) || 0); } catch { return 0; } };
@@ -27,7 +27,7 @@ export default function App() {
   const [choice, setChoice] = useState('');
   const [selectedWords, setSelectedWords] = useState<string[]>([]);
   const [checked, setChecked] = useState(false);
-  const [completed, setCompleted] = useState(() => readNumber('bhasha-completed-te') || readNumber('bhasha-completed'));
+  const [completed, setCompleted] = useState(() => { let code = 'te'; try { code = localStorage.getItem('bhasha-language') || 'te'; } catch { /* storage may be unavailable */ } return readNumber('bhasha-completed-' + code) || (code === 'te' ? readNumber('bhasha-completed') : 0); });
   const [lessonIndex, setLessonIndex] = useState(0);
   const [xp, setXp] = useState(() => readNumber('bhasha-xp'));
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -51,7 +51,7 @@ export default function App() {
     if (!lesson) return;
     if (questionIndex < questions.length - 1) { setQuestionIndex(value => value + 1); setChoice(''); setSelectedWords([]); setChecked(false); }
     else {
-      const nextCompleted = completed + 1; const nextXp = xp + 30;
+      const nextCompleted = Math.max(completed, lessonIndex + 1); const nextXp = xp + 30;
       setCompleted(nextCompleted); setXp(nextXp);
       try { localStorage.setItem('bhasha-completed-' + language, String(nextCompleted)); localStorage.setItem('bhasha-xp', String(nextXp)); } catch { /* storage may be unavailable */ }
       setLessonOpen(false); setView('home');
