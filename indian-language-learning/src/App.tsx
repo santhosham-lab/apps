@@ -45,7 +45,8 @@ export default function App() {
   const course = lessons[language];
   const question = course?.[questionIndex];
   const correct = checked && choice === question?.answer;
-  const progress = Math.min(100, completed * 10);\n  const totalQuestions = course?.length ?? 1;
+  const progress = Math.min(100, completed * 10);
+  const totalQuestions = course?.length ?? 1;
   const chooseLanguage = (code: string) => {
     setLanguage(code);
     try { localStorage.setItem('bhasha-language', code); } catch { /* storage may be unavailable */ }
