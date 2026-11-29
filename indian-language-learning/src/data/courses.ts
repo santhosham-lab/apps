@@ -236,9 +236,11 @@ const allMeanings = [
 function makeMeaningQuestion(phrase: Phrase): Question {
   const distractors = allMeanings.filter((meaning) => meaning !== phrase.meaning);
   const options = [phrase.meaning, ...distractors].slice(0, 4);
+  const shift = allPhrases.indexOf(phrase) % options.length;
+  const orderedOptions = options.slice(shift).concat(options.slice(0, shift));
   return {
     prompt: 'What does “' + phrase.script + '” mean?',
-    options,
+    options: orderedOptions,
     answer: phrase.meaning,
     hint: 'Read the phrase in its native script. Use the transliteration as a pronunciation guide: ' + phrase.transliteration,
     explanation: phrase.script + ' (' + phrase.transliteration + ') means “' + phrase.meaning + '”.',
@@ -247,9 +249,12 @@ function makeMeaningQuestion(phrase: Phrase): Question {
 
 function makePhraseQuestion(phrase: Phrase, allPhrases: Phrase[]): Question {
   const otherPhrases = allPhrases.filter((item) => item.script !== phrase.script);
+  const options = [phrase.script, otherPhrases[0].script, otherPhrases[1].script, otherPhrases[2].script];
+  const shift = allPhrases.indexOf(phrase) % options.length;
+  const orderedOptions = options.slice(shift).concat(options.slice(0, shift));
   return {
     prompt: 'Choose the phrase that means “' + phrase.meaning + '”.',
-    options: [phrase.script, otherPhrases[0].script, otherPhrases[1].script, otherPhrases[2].script],
+    options: orderedOptions,
     answer: phrase.script,
     hint: 'Look for the phrase you just learned.',
     explanation: phrase.script + ' (' + phrase.transliteration + ') means “' + phrase.meaning + '”.',
