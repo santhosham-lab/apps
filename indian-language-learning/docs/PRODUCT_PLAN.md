@@ -86,4 +86,6 @@ Do not call a language course complete until:
 
 ## 9. Current build
 
-The current 0.1.0 foundation includes a responsive interface, all 11 catalogue entries, interactive sample lessons for Telugu and Hindi with multiple-choice and word-order exercises, and local browser progress. It is a frontend preview only; authentication, cloud persistence, production content and audio are future milestones.
+The current 0.1.0 frontend includes a responsive interface and interactive beginner-course drafts for all 11 catalogue languages. Each language has four short lessons (greetings, introductions, polite expressions and everyday needs), with three multiple-choice exercises per lesson. Phrases are presented in native script with a Latin-script pronunciation guide and English meaning. Lesson progress is stored per language in browser localStorage; XP is shared across courses on that device.
+
+This is an initial content pass, not a complete course or a reviewed language curriculum. Native-speaker review of vocabulary, grammar, register, regional variation and transliteration remains a release requirement. Audio, listening exercises, richer exercise types, content review workflows, authentication and cloud sync are not included in this frontend-only build.
