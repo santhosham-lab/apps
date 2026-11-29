@@ -9,7 +9,7 @@ A mobile-first learning platform for Indian languages, taught through clear Engl
 - Responsive React + TypeScript + Vite application.
 - Catalogue for 11 Indian languages: Telugu, Hindi, Tamil, Kannada, Malayalam, Marathi, Assamese, Odia, Punjabi, Gujarati and Bengali.
 - Language selection and course-path screens.
-- Interactive starter lessons for Telugu and Hindi, with answer feedback.
+- Interactive starter lessons for Telugu and Hindi, with multiple-choice and word-order exercises.
 - Local-device lesson and XP progress.
 - Mobile navigation and responsive layouts.
 
