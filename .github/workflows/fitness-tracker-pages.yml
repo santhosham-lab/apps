@@ -7,6 +7,7 @@ on:
       - 'mechcalc/**'
       - 'expense-tracker/**'
       - 'indian-language-learning/**'
+      - 'ladakh-travel-desk/**'
       - '.github/workflows/fitness-tracker-pages.yml'
   workflow_dispatch:
 permissions:
@@ -39,6 +40,8 @@ jobs:
           cp -R expense-tracker/. _site/expense-tracker/
           mkdir -p _site/bhasha
           cp -R indian-language-learning/dist/. _site/bhasha/
+          mkdir -p _site/ladakh-travel-desk
+          cp -R ladakh-travel-desk/. _site/ladakh-travel-desk/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
