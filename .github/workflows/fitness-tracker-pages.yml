@@ -11,7 +11,7 @@ on:
       - '.github/workflows/fitness-tracker-pages.yml'
   workflow_dispatch:
   schedule:
-    - cron: "7,37 * * * *"
+    - cron: "*/5 * * * *"
 permissions:
   contents: read
   pages: write
