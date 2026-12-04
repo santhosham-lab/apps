@@ -1,11 +1,11 @@
 {
-  "checkedAt": "Not checked yet",
+  "checkedAt": "2026-12-04T13:35:23Z",
   "refreshIntervalMinutes": 30,
   "routes": [
     {
       "name": "Leh – Srinagar NH-1",
       "status": "Unverified",
-      "detail": "Waiting for the first scheduled check of official sources.",
+      "detail": "No recent official status has been published for this route.",
       "sourceName": "Ladakh Public Works Department",
       "sourceUrl": "https://pwd.ladakh.gov.in/home",
       "publishedAt": null
@@ -13,7 +13,7 @@
     {
       "name": "Leh – Manali route",
       "status": "Unverified",
-      "detail": "Waiting for the first scheduled check of official sources.",
+      "detail": "No recent official status has been published for this route.",
       "sourceName": "Ladakh Public Works Department",
       "sourceUrl": "https://pwd.ladakh.gov.in/home",
       "publishedAt": null
@@ -21,7 +21,7 @@
     {
       "name": "Leh – Nubra Valley (Khardung La)",
       "status": "Unverified",
-      "detail": "Waiting for the first scheduled check of official sources.",
+      "detail": "No recent official status has been published for this route.",
       "sourceName": "Ladakh Public Works Department",
       "sourceUrl": "https://pwd.ladakh.gov.in/home",
       "publishedAt": null
@@ -29,7 +29,7 @@
     {
       "name": "Leh – Pangong (Chang La)",
       "status": "Unverified",
-      "detail": "Waiting for the first scheduled check of official sources.",
+      "detail": "No recent official status has been published for this route.",
       "sourceName": "Ladakh Public Works Department",
       "sourceUrl": "https://pwd.ladakh.gov.in/home",
       "publishedAt": null
@@ -37,7 +37,7 @@
     {
       "name": "Leh – Tso Moriri",
       "status": "Unverified",
-      "detail": "Waiting for the first scheduled check of official sources.",
+      "detail": "No recent official status has been published for this route.",
       "sourceName": "Ladakh Public Works Department",
       "sourceUrl": "https://pwd.ladakh.gov.in/home",
       "publishedAt": null
@@ -45,11 +45,28 @@
     {
       "name": "Kargil – Zanskar",
       "status": "Unverified",
-      "detail": "Waiting for the first scheduled check of official sources.",
+      "detail": "No recent official status has been published for this route.",
       "sourceName": "Ladakh Public Works Department",
       "sourceUrl": "https://pwd.ladakh.gov.in/home",
       "publishedAt": null
     }
   ],
-  "sources": []
+  "sources": [
+    {
+      "name": "Ladakh PWD",
+      "url": "https://pwd.ladakh.gov.in/home",
+      "checked": "2026-12-04T13:35:23Z",
+      "ok": false,
+      "note": "Could not fetch official page: <urlopen error timed out>"
+    },
+    {
+      "name": "Lahaul–Spiti District Administration",
+      "url": "https://hplahaulspiti.nic.in/road-status/",
+      "checked": "2026-12-04T13:35:23Z",
+      "ok": true,
+      "publishedAt": "14.05.2024",
+      "fresh": false,
+      "note": "Official page is stale; its listed route statuses are not used as current travel advice."
+    }
+  ]
 }
