@@ -1,0 +1,28 @@
+name: Refresh Ladakh official road status
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ladakh-road-status-refresh
+  cancel-in-progress: true
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch official road status pages
+        run: python3 ladakh-travel-desk/scripts/update_road_status.py
+      - name: Commit refreshed status data
+        run: |
+          if git diff --quiet -- ladakh-travel-desk/data/road-status.json; then
+            echo "No road status data changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ladakh-travel-desk/data/road-status.json
+          git commit -m "Refresh automatic Ladakh road status"
+          git push
