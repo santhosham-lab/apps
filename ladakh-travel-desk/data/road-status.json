@@ -1,0 +1,55 @@
+{
+  "checkedAt": "Not checked yet",
+  "refreshIntervalMinutes": 30,
+  "routes": [
+    {
+      "name": "Leh – Srinagar NH-1",
+      "status": "Unverified",
+      "detail": "Waiting for the first scheduled check of official sources.",
+      "sourceName": "Ladakh Public Works Department",
+      "sourceUrl": "https://pwd.ladakh.gov.in/home",
+      "publishedAt": null
+    },
+    {
+      "name": "Leh – Manali route",
+      "status": "Unverified",
+      "detail": "Waiting for the first scheduled check of official sources.",
+      "sourceName": "Ladakh Public Works Department",
+      "sourceUrl": "https://pwd.ladakh.gov.in/home",
+      "publishedAt": null
+    },
+    {
+      "name": "Leh – Nubra Valley (Khardung La)",
+      "status": "Unverified",
+      "detail": "Waiting for the first scheduled check of official sources.",
+      "sourceName": "Ladakh Public Works Department",
+      "sourceUrl": "https://pwd.ladakh.gov.in/home",
+      "publishedAt": null
+    },
+    {
+      "name": "Leh – Pangong (Chang La)",
+      "status": "Unverified",
+      "detail": "Waiting for the first scheduled check of official sources.",
+      "sourceName": "Ladakh Public Works Department",
+      "sourceUrl": "https://pwd.ladakh.gov.in/home",
+      "publishedAt": null
+    },
+    {
+      "name": "Leh – Tso Moriri",
+      "status": "Unverified",
+      "detail": "Waiting for the first scheduled check of official sources.",
+      "sourceName": "Ladakh Public Works Department",
+      "sourceUrl": "https://pwd.ladakh.gov.in/home",
+      "publishedAt": null
+    },
+    {
+      "name": "Kargil – Zanskar",
+      "status": "Unverified",
+      "detail": "Waiting for the first scheduled check of official sources.",
+      "sourceName": "Ladakh Public Works Department",
+      "sourceUrl": "https://pwd.ladakh.gov.in/home",
+      "publishedAt": null
+    }
+  ],
+  "sources": []
+}
