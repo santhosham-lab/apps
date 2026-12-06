@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T20:46:51Z",
+  "checkedAt": "2026-12-06T01:59:59Z",
   "refreshIntervalMinutes": 30,
   "routes": [
     {
@@ -55,14 +55,14 @@
     {
       "name": "Ladakh PWD",
       "url": "https://pwd.ladakh.gov.in/home",
-      "checked": "2026-12-05T20:46:51Z",
+      "checked": "2026-12-06T01:59:59Z",
       "ok": false,
       "note": "Could not fetch official page: <urlopen error timed out>"
     },
     {
       "name": "Lahaul–Spiti District Administration",
       "url": "https://hplahaulspiti.nic.in/road-status/",
-      "checked": "2026-12-05T20:46:51Z",
+      "checked": "2026-12-06T01:59:59Z",
       "ok": true,
       "publishedAt": "14.05.2024",
       "fresh": false,
