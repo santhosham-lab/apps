@@ -8,6 +8,7 @@ on:
       - 'expense-tracker/**'
       - 'indian-language-learning/**'
       - 'ladakh-travel-desk/**'
+      - 'price-scout/**'
       - '.github/workflows/fitness-tracker-pages.yml'
   workflow_dispatch:
   schedule:
@@ -44,6 +45,8 @@ jobs:
           cp -R indian-language-learning/dist/. _site/bhasha/
           mkdir -p _site/ladakh-travel-desk
           cp -R ladakh-travel-desk/. _site/ladakh-travel-desk/
+          mkdir -p _site/price-scout
+          cp -R price-scout/. _site/price-scout/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
